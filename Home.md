@@ -4,11 +4,11 @@ This tool is designed for a specific purpose of integrating spatial, genetic and
 
 ## Basic Usage
 
-This is a graphical tool centred around a map display. The map is updated dynamically when new samples are selected.
+This is a graphical tool centred around a map display. The map is updated dynamically when new samples are selected. This map has a certain amount of interactivity. You can zoom in and out and pan with the tools at the bottom.
 
 ## Application layout
 
-
+[[https://github.com/dmnfarrell/tracebtb/blob/c955ed9a70e597f22acc0d710e67543b866bb21a/img/scr1.png]]
 
 ## Data formats
 
