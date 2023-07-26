@@ -10,37 +10,52 @@ This is a graphical tool centred around a map display. The map is updated dynami
 
 [[https://github.com/dmnfarrell/tracebtb/blob/c955ed9a70e597f22acc0d710e67543b866bb21a/img/scr1.png]]
 
-## Data formats
+## Adding your data
 
-Three primary kinds of data are used in this tool. You need at least spatial and genetic distance data. They can all be provided as text files with a specific format.
+Here are the primary kinds of data used in this tool:
 
-### spatial and other meta data
+* You need at least some meta data and associated spatial data. 
+* Genetic distances for samples to be clustered.
+* Movement data can also be optionally added.
+* LPIS data with herd land parcels (a shapefile). This is needed if you want to derive the spatial locations inside the application. Usually it's loaded once (as the file is large) to do this.
 
-This is a table of sample names with lat and long values for the spatial locations of each sample. Normally these are the locations of farm herds (centroids of land parcels) or sett locations. They could also be capture locations of wildlife.
+The first three can all be provided as text files with some specific requirements for data field names so we can merge and link the original samples. These data can be added from the File menu. 
+
+### Meta data format
+
+This is a table of sample names, herd number and animal ID. 
 
 ```
-sample,lat,lon,country
-A1,54.1150448498352,-6.88253943775043,Ireland
-A2,54.2118128119312,-6.847691705698,Ireland
-B1,54.1822520792772,-7.09087486232739,Ireland
-B2,54.184003143,-7.0817350411,Ireland
-D1,54.411216388944,-7.00761048343717,Ireland
+sample,Animal_ID,HERD_NO
+A1,IE23213,R673277
+A2,IE18536,R644276
+B1,IE21733,R783233
+B2,IE53243,R675221
 ...
 ```
 
-### genetic distances
+### Genetic distances
 
-These should be provided as a sequence alignment of snp positions derived from a variant calling tool like SNiPgenie.
+These can be provided as a fasta sequence alignment of SNP positions derived from a variant calling tool like SNiPgenie.
 
-### movement data
+### Movement data format
 
 Movement data can be provided as a table with the following format:
 
 ```
 id,tag,move_to,move_date,dob,sex,breed,data_type,event_type
-375212013430184,A567,2009-10-16,2017-03-27,F,CHX,FACT,
-375212013430184,X1270360,2009-05-21,2017-03-27,F,CHX,Mart,
-375212013430184,B1340701,2007-10-28,2017-03-27,F,CHX,Mart,
-375212013430184,B1450412,2007-03-27,2017-03-27,F,CHX,Birth
-372212031591017,A770,2010-10-28,2018-02-03,M,FR,FACT
+IE23213,A567,2009-10-16,2017-03-27,F,CHX,FACT,
+IE18536,X1270360,2009-05-21,2017-03-27,F,CHX,Mart,
+IE18536,B1340701,2007-10-28,2017-03-27,F,CHX,Mart,
+IE18536,B1450412,2007-03-27,2017-03-27,F,CHX,Birth
 ```
+
+## Calculate SNP clusters
+
+TBF
+
+## Extract LPIS data for your samples
+
+To get the centroid locations and parcels of farms in our table we can load the LPIS 'master' file. This contains the coordinates of all Irish herds. Do this by selecting tools->load LPIS file. This will take a moment to load. Then choose tools->extract LPIS data. This will find the spatial locations for your samples. 
+
+
