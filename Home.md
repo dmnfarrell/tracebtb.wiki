@@ -10,6 +10,10 @@ This is a graphical tool centred around a map display. The map is updated dynami
 
 [[https://github.com/dmnfarrell/tracebtb/blob/c955ed9a70e597f22acc0d710e67543b866bb21a/img/scr1.png]]
 
+The layout consists of the map display in the middle with docked widgets such as the various tables on the edges. The docks have blue title bars and can be moved around to attach at left, right or even top and bottom. They can also be detached as separate windows. The docks can be hidden and then re-enabled from the dock menu.
+
+To the left of the map are the controls, which are always shown. The function of most are fairly self explanatory. The buttons have tooltips also.
+
 ## Adding your data
 
 Here are the primary kinds of data used in this tool:
