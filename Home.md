@@ -21,26 +21,34 @@ Here are the primary kinds of data used in this tool:
 * You need at least some meta data and associated spatial data. 
 * Genetic distances for samples to be clustered.
 * Movement data can also be optionally added.
-* LPIS data with herd land parcels (a shapefile). This is needed if you want to derive the spatial locations inside the application. Usually it's loaded once (as the file is large) to do this.
+* Farm land parcels (as a shapefile). 
 
-The first three can all be provided as text files with some specific requirements for data field names so we can merge and link the original samples. These data can be added from the File menu. 
+The first three can all be provided as text files with some specific requirements for data field names so we can merge and link the original samples. These data can all be added from the File menu. 
 
 ### Meta data format
 
-This is a table of sample names, herd number and animal ID. 
+Use File->Load Samples. This is a table of sample names with at minimum a herd number. If you provide X_COORD and Y_COORD columns they will be interpreted as spatial data. You can also derive the spatial coordinates later using the land parcels, if you have them (see below).
 
 ```
-sample,Animal_ID,HERD_NO
-A1,IE23213,R673277
-A2,IE18536,R644276
-B1,IE21733,R783233
-B2,IE53243,R675221
+sample,Animal_ID,HERD_NO,X_COORD,Y_COORD
+A1,IE23213,R673277,5,4
+A2,IE18536,R644276,7,8
+B1,IE21733,R783233,4,3
+B2,IE53243,R675221,2,1
 ...
 ```
+### Land parcels
+
+Use File->Load Parcels. This should be a shapefile with the coordinates of each farms parcels. The program will also try to calculate the spatial coordinates of each farms as centroids if your samples have no locations. So the parcel herd number should match the values in the HERD_NO column of your meta data. 
 
 ### Genetic distances
 
-These can be provided as a fasta sequence alignment of SNP positions derived from a variant calling tool like SNiPgenie.
+These can be provided in two ways:
+
+1. as a fasta sequence alignment of SNP positions derived from a variant calling tool
+2. as a SNP distance matrix in the form of a csv file, where row and column names match the sample names in your meta data
+
+Both of these can be loaded from the File menu.
 
 ### Movement data format
 
@@ -62,4 +70,11 @@ TBF
 
 To get the centroid locations and parcels of farms in our table we can load the LPIS 'master' file. This contains the coordinates of all Irish herds. Do this by selecting tools->load LPIS file. This will take a moment to load. Then choose tools->extract LPIS data. This will find the spatial locations for your samples. 
 
+## Simulate test data
+
+You can simulate the input files for testing this application using a simple agent based model. This is accessible from the toolbar. When it's opened you will see the interface below:
+
+[[https://github.com/dmnfarrell/tracebtb/blob/c955ed9a70e597f22acc0d710e67543b866bb21a/img/simulate_scr.png]]
+
+There are several options, including the ability to simulate moves between farms. The model is run for a given number of steps and you will see the network updating as infection is spread. When finished you can select a folder to save to and click 'write results'. The results in this folder can then be loaded into tracebtb using File->Load Simulated Data. Note the locations of parcels can be overlayed on the interactive map but won't match real places obviously.
 
