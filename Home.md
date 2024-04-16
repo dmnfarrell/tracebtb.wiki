@@ -12,7 +12,24 @@ This is a graphical tool centred around a map display. The map is updated dynami
 
 The layout consists of the map display in the middle with docked widgets such as the various tables on the edges. The docks have blue title bars and can be moved around to attach at left, right or even top and bottom. They can also be detached as separate windows. The docks can be hidden and then re-enabled from the dock menu.
 
-To the left of the map are the controls, which are always shown. The function of most are fairly self explanatory. The buttons have tooltips also.
+To the left of the map are the display controls, which are always shown. The buttons have tooltips that explain what most of them do. Most of the buttons are toggle switches that switch a display feature on and off, such as whether to show moves or land parcels. When these are pressed the map will update accordingly. When selections are changed the map also is updated.
+
+## General usage
+
+### Making selections
+
+The basis of the application is to select an arbitrary set of samples which are then reflected in the plot. This is done by:
+
+1. Selecting the group. This is samples grouped together by feature (any non-numeric column). 
+2. Selecting rows from the table. Highlight the rows by dragging or using shift or ctrl click. Then right click and choose 'Select Samples' or 'Add to Selection'.
+
+### Save a selection
+
+Since it's awkward to remember what you selected last, you can save a selection for later. Go to the Selections menu->Save Selection. You will be asked for a label. This will be retained when you save your project.
+
+### Finding a sample
+
+You can search for one or more samples in the table by choosing the Filter button in the top toolbar. This will bring up a basic search bar at the bottom of the table. Enter any text matching all or part of the search target. You can restrict to a specific column and allow case sensitivity. Press the search button and the table will update with the rows found. You can then select the samples as normal from these rows if needed. To restore the full table close the search widget.
 
 ## Adding your data
 
