@@ -31,6 +31,10 @@ Since it's awkward to remember what you selected last, you can save a selection 
 
 You can search for one or more samples in the table by choosing the Filter button in the top toolbar. This will bring up a basic search bar at the bottom of the table. Enter any text matching all or part of the search target. You can restrict to a specific column and allow case sensitivity. Press the search button and the table will update with the rows found. You can then select the samples as normal from these rows if needed. To restore the full table close the search widget.
 
+### Dock widgets
+
+Some information, often tables, will be displayed as dock windows on the left or right of the map. The main table is also a docked window. Any of these can be closed at any time and re-opened via the Dock menu.
+
 ## Adding your data
 
 Here are the primary kinds of data used in this tool:
